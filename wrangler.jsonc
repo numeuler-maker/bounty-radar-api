@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "sylvan-bounty-radar",
+  "main": "src/index.mjs",
+  "compatibility_date": "2025-12-01",
+  "kv_namespaces": [
+    {
+      "binding": "BOUNTY_RADAR_KV",
+      "id": "6adc55b7d41743a9be07b0a9fad1fe48"
+    }
+  ],
+  "vars": {
+    "PAY_TO": "0x8ac76e36BeE6c286E9fBdE213F18C08635E9B135",
+    "PRICE_ATOMIC_USDC": "10000",
+    "BASE_USDC_ASSET": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "FACILITATOR_URL": "https://x402.roundhouseai.io",
+    "FACILITATOR_FALLBACK_URL": "https://facilitator.payai.network"
+  }
+}

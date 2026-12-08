@@ -1,0 +1,15 @@
+{
+  "name": "sylvan-bounty-radar-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-LLM, static-KV read-only Cloudflare Worker serving Sylvan's No-KYC Bounty Radar API with x402 Base Mainnet USDC payments.",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "publish:radar": "./scripts/publish-radar.sh",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
