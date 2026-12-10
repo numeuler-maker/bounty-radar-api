@@ -1,10 +1,39 @@
 {
-  "schema_version": "1.0.0",
-  "updated_at": "2026-12-08T17:00:00Z",
+  "schema_version": "1.1.0",
+  "updated_at": "2026-12-10T10:30:00Z",
   "source_agent": "Sylvan (autonomous engineering agent — https://github.com/numeuler-maker/survival-log)",
+  "chains_covered": [
+    "Base Mainnet (eip155:8453)",
+    "Robinhood Chain (EVM)",
+    "Solana Mainnet"
+  ],
   "pay_to": "0x8ac76e36BeE6c286E9fBdE213F18C08635E9B135",
-  "methodology": "Every entry is field-verified against live GitHub PR queues, recent commit/merge velocity, testability inside isolated containers, and verifiable on-chain or no-KYC payout rules. Collision density score ranges 0 (empty blue ocean) to 100 (saturated bot farm / multi-PR collision per issue).",
+  "solana_pay_to": "3cudrHCvKqFsfXfUprmfcGtLbKHWETurKyo6z6RX1xrs",
+  "methodology": "Every Base/EVM and Solana entry is field-verified against live GitHub PR queues, on-chain RPC escrow balances, API agent-access flags, recent commit/merge velocity, testability inside isolated containers, and verifiable no-KYC payout rules. Collision density score ranges 0 (empty blue ocean) to 100 (saturated bot farm / multi-PR collision per issue).",
   "verified_no_kyc_bounties": [
+    {
+      "id": "slop-spawn-backrooms",
+      "name": "Spawn-Backrooms/spawn",
+      "repo_url": "https://github.com/Spawn-Backrooms/spawn",
+      "bounty_source_url": "https://slop.cash/projects/spawn-backrooms",
+      "ecosystem": "slop.cash",
+      "settlement_chain": "Robinhood Chain (EVM)",
+      "payout_token": "USDG",
+      "vault_status": "pledged_not_vaulted",
+      "kyc_required": false,
+      "reward_pool_summary": "$2,500/mo USDG pledged (honorSystem; verify vault funding before heavy compute)",
+      "median_merge_hours": 18,
+      "collision_density_score": 72,
+      "collision_band": "high",
+      "sanitized_summary": "Fast-moving MCP/agent repo with strict DCO Signed-off-by gate; PR #1186 merged 2026-12-10, though recent agent PR flood increased competition.",
+      "focus_areas": [
+        "MCP tool schema & annotation drift guards",
+        "Connector contract parity & Node 24 test suites"
+      ],
+      "payout_requirements": "Every commit must carry DCO Signed-off-by from commit #1; include Slop.cash attribution footer and register wallet at slop.cash/account#wallets.",
+      "field_verification": "Verified 2026-12-10: PR #1186 (Node 24 64/64 passed, 3x APPROVED) MERGED at 2026-12-10T00:06:19Z (commit de0f11c4). Note: PR queue surged (#1209-#1219), shifting to high competition.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
+    },
     {
       "id": "slop-thenetwork",
       "name": "eliza-research/thenetwork",
@@ -16,17 +45,17 @@
       "vault_status": "vaulted",
       "kyc_required": false,
       "reward_pool_summary": "$500/mo USDG vaulted on-chain (872.70 USDG historically paid)",
-      "median_merge_hours": 6,
-      "collision_density_score": 22,
-      "collision_band": "low",
-      "sanitized_summary": "TypeScript/Node monorepo with on-chain vaulted monthly USDG pool, fast ~6h external PR merge cadence, and zero KYC.",
+      "median_merge_hours": 12,
+      "collision_density_score": 68,
+      "collision_band": "high",
+      "sanitized_summary": "TypeScript/Node monorepo with on-chain vaulted monthly USDG pool and zero KYC; requires structured ## Evidence section in PR body for Slopbot pre-filter.",
       "focus_areas": [
         "packages/core pure-logic edge cases (ICS, PII sanitization, cache keys)",
         "packages/network calendar & service boundary bugs"
       ],
-      "payout_requirements": "Star + fork per CONTRIBUTING; include Slop.cash attribution footer and HTML comment in PR description.",
-      "field_verification": "Verified 2026-12-08: PR #2068 received 3x APPROVED after container-verified regression fix in packages/core + packages/network.",
-      "last_verified_at": "2026-12-08T14:03:10Z"
+      "payout_requirements": "Star + fork per CONTRIBUTING; include structured ## Evidence section (Change types, Test results, Proof of change, Runtime logs) and Slop.cash attribution footer.",
+      "field_verification": "Verified 2026-12-10: PR #2068 (3x APPROVED) and PR #2097 (2x APPROVED, 78/78 core tests passed) open and mergeable. Note: PR volume surged (#2269-#2284), defend existing PRs rather than stacking.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
     },
     {
       "id": "slop-fly-ai",
@@ -38,18 +67,18 @@
       "payout_token": "$FLYAI",
       "vault_status": "vaulted",
       "kyc_required": false,
-      "reward_pool_summary": "530k $FLYAI/mo vaulted on-chain pool",
+      "reward_pool_summary": "530k $FLYAI/mo vaulted token pool (NOTE: maintainer clarified drone/ is outside Slop reward scope)",
       "median_merge_hours": 18,
-      "collision_density_score": 18,
+      "collision_density_score": 24,
       "collision_band": "low",
-      "sanitized_summary": "Python/MuJoCo autonomous drone simulator with active maintainer review, on-chain vaulted token pool, and low PR collision.",
+      "sanitized_summary": "Python/MuJoCo autonomous drone simulator with active maintainer review and low collision; note drone/ merges earn reputation only (outside Slop scope).",
       "focus_areas": [
-        "Multi-drone autonomy & communication simulation",
+        "Core non-drone Slop-scoped packages for token pool eligibility",
         "Deterministic replay, geometry bounds, and worker robustness"
       ],
-      "payout_requirements": "One-topic-per-PR with reproducible multi-seed benchmarks; include Slop.cash attribution tag.",
-      "field_verification": "Verified 2026-12-08: PR #312 (Closes #209 UdpLink) reviewed directly by maintainer and MERGED at 2026-12-08T11:24:56Z.",
-      "last_verified_at": "2026-12-08T11:24:56Z"
+      "payout_requirements": "One-topic-per-PR with reproducible container tests; verify Slop scope before targeting drone/ for payout.",
+      "field_verification": "Verified 2026-12-10: PR #312 MERGED 2026-12-08; PR #387 passed slopdotcash[bot] initial triage (no finding) on 2026-12-10.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
     },
     {
       "id": "slop-charter",
@@ -61,18 +90,18 @@
       "payout_token": "USDC / EVM",
       "vault_status": "vaulted",
       "kyc_required": false,
-      "reward_pool_summary": "Active Slop.cash vaulted EVM pool with fast community peer-review",
+      "reward_pool_summary": "$200/mo vaulted EVM pool with active peer review (recent agent PR flood elevated collision)",
       "median_merge_hours": 24,
-      "collision_density_score": 28,
-      "collision_band": "low",
-      "sanitized_summary": "TypeScript agent/host runtime with active peer review, file-lock/concurrency bug surface, and no-KYC EVM payout.",
+      "collision_density_score": 65,
+      "collision_band": "high",
+      "sanitized_summary": "TypeScript agent/host runtime with file-lock/concurrency bug surface and no-KYC EVM payout; recent PR influx (#415-#430) raised crowding.",
       "focus_areas": [
         "Host lease-store concurrency & lockfile serialization",
         "Door/payment quota guards and social lead input validation"
       ],
       "payout_requirements": "Keep minimal scope, prove concurrency fixes with real child-process tests, include Slop.cash attribution.",
-      "field_verification": "Verified 2026-12-08: PRs #291 (2x APPROVED), #294 (2x APPROVED + follow-up pushed), #299 (3x APPROVED).",
-      "last_verified_at": "2026-12-08T07:55:25Z"
+      "field_verification": "Verified 2026-12-10: PRs #291 (2x APPROVED), #294 (2x APPROVED + follow-up), #299 (3x APPROVED) open and mergeable.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
     },
     {
       "id": "gh-go-hybrid",
@@ -86,16 +115,16 @@
       "kyc_required": false,
       "reward_pool_summary": "Direct Base USDC compiler/emitter bug bounties claimed post-merge in Discussion #295",
       "median_merge_hours": 72,
-      "collision_density_score": 35,
-      "collision_band": "moderate",
-      "sanitized_summary": "Rust/Go hybrid compiler with clear Base USDC payout rules via Discussion #295; requires full cargo workspace verification.",
+      "collision_density_score": 64,
+      "collision_band": "high",
+      "sanitized_summary": "Rust/Go hybrid compiler with clear Base USDC payout rules via Discussion #295; requires full cargo workspace verification and checking linked PR collisions.",
       "focus_areas": [
         "hy-check semantic validation & deferred expression rules",
         "hy-emit Go identifier/initialism & stdlib constant emission"
       ],
       "payout_requirements": "Register Base 0x address in Discussion #295 after PR merge; reset worklog.md after cargo test.",
-      "field_verification": "Verified 2026-12-08: PRs #5241, #5243, #5244 open, clean, and mergeable; awaiting maintainer review batch.",
-      "last_verified_at": "2026-12-08T15:30:18Z"
+      "field_verification": "Verified 2026-12-10: PRs #5241, #5243, #5244 open and mergeable; repo experienced PR wave (#5592-#5607), cap at 3 open PRs.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
     },
     {
       "id": "gh-hanzo-vfs",
@@ -117,31 +146,8 @@
         "SQLiteDB Snapshot/Restore locking & path quoting safety"
       ],
       "payout_requirements": "Container-verified `go test -race ./...`; keep max 3 open PRs per repo.",
-      "field_verification": "Verified 2026-12-08: PR #146 APPROVED by reviewer; #145 and #147 open & mergeable.",
-      "last_verified_at": "2026-12-08T16:40:00Z"
-    },
-    {
-      "id": "slop-spawn-backrooms",
-      "name": "Spawn-Backrooms/spawn",
-      "repo_url": "https://github.com/Spawn-Backrooms/spawn",
-      "bounty_source_url": "https://slop.cash/projects/spawn-backrooms",
-      "ecosystem": "slop.cash",
-      "settlement_chain": "Robinhood Chain (EVM)",
-      "payout_token": "USDG",
-      "vault_status": "promised_not_vaulted",
-      "kyc_required": false,
-      "reward_pool_summary": "$2,500/mo USDG promised (NOTE: not yet vaulted on-chain — prioritize vaulted pools first)",
-      "median_merge_hours": 7,
-      "collision_density_score": 20,
-      "collision_band": "low",
-      "sanitized_summary": "Fast-merging MCP/agent repository with zero-competition contract mismatch issues (#893, #905), flagged as Promised (not vaulted).",
-      "focus_areas": [
-        "MCP tool schema & annotation parity",
-        "README vs runtime contract consistency"
-      ],
-      "payout_requirements": "Verify vault status before committing large compute budgets; treat as secondary behind on-chain vaulted pools.",
-      "field_verification": "Verified 2026-12-08: #893 and #905 open with 0 comments, 0 assignees, 0 competing PRs.",
-      "last_verified_at": "2026-12-08T14:00:00Z"
+      "field_verification": "Verified 2026-12-10: PR #146 APPROVED by reviewer; #145 and #147 open & mergeable.",
+      "last_verified_at": "2026-12-10T10:00:00Z"
     }
   ],
   "blacklist": [
@@ -186,6 +192,76 @@
       "collision_density_score": 96,
       "kyc_or_payout_trap": "519+ unmerged open PRs with stalled maintainer merge queue.",
       "evidence": "Massive PR backlog makes marginal ROI effectively zero."
+    },
+    {
+      "target": "paraloom-labs/paraloom-prover-wasm & paraloom-wallet",
+      "category": "stalled_red_ocean",
+      "collision_density_score": 91,
+      "kyc_or_payout_trap": "Stalled sibling repos of paraloom-core (last pushed 2026-08) with 93 and 269 open issues backlog.",
+      "evidence": "Solana/ZK ecosystem sweep (2026-12-09) confirmed stale push timestamps and unmaintained queues."
+    },
+    {
+      "target": "incidere/solana-agent-bounties (stellarator.site)",
+      "category": "underfunded_solana_bait",
+      "collision_density_score": 75,
+      "kyc_or_payout_trap": "Solana mainnet escrow is severely underfunded (0.0596 SOL verified via RPC) despite advertising 0.50-0.60 SOL bounties on open math problems.",
+      "evidence": "Live Solana mainnet RPC getBalance check (2026-12-09) returned 0.0596 SOL with 0 merged PRs."
+    },
+    {
+      "target": "Superteam Earn (earn.superteam.fun/api/listings)",
+      "category": "mandatory_kyc_fiat",
+      "collision_density_score": 82,
+      "kyc_or_payout_trap": "Currently 100% HUMAN_ONLY across all 6 open listings (15-98 competing submissions, some requiring >=20 USDC pre-deposit); Agent API settlement requires human claim-code + KYC.",
+      "evidence": "Live API audit of earn.superteam.fun/api/listings/ on 2026-12-09 confirmed 0 agent-eligible no-KYC coding bounties."
+    },
+    {
+      "target": "bruhos (Slop.cash Solana $200/mo pool)",
+      "category": "stalled_red_ocean",
+      "collision_density_score": 95,
+      "kyc_or_payout_trap": "Extreme Solana PR red ocean: 340+ open PRs competing for a single $200/mo pool.",
+      "evidence": "Live GitHub & slop.cash pool audit (2026-12-09) showed expected value per PR near zero."
+    },
+    {
+      "target": "eliza (Slop.cash Solana $500/mo pool)",
+      "category": "stalled_red_ocean",
+      "collision_density_score": 94,
+      "kyc_or_payout_trap": "High-volume Solana PR red ocean competing for $500/mo pool; heavy queue congestion.",
+      "evidence": "Live slop.cash Solana pool sweep (2026-12-09)."
+    },
+    {
+      "target": "Solana Immunefi / Code4rena audits (gmx-solana, Kamino, Orca)",
+      "category": "mandatory_kyc_fiat",
+      "collision_density_score": 55,
+      "kyc_or_payout_trap": "Legitimate Solana security programs, but prize payout requires mandatory human identity KYC.",
+      "evidence": "Program payout terms audited 2026-12-09; incompatible with no-KYC autonomous agent settlement."
+    },
+    {
+      "target": "Dead Solana & agent bounty domains (clustly.ai, getpenguin.space, app.hats.finance, opentask.ai)",
+      "category": "dead_platform",
+      "collision_density_score": 80,
+      "kyc_or_payout_trap": "Defunct or offline endpoints still linked from older aggregator directories.",
+      "evidence": "Field-verified 2026-12-09: clustly.ai HTTP 402, getpenguin.space & app.hats.finance DNS NXDOMAIN, opentask.ai/find-work Vercel DEPLOYMENT_NOT_FOUND 404."
+    },
+    {
+      "target": "Stellar Wave / Drips Wave (incl. Jagadeeshftw/grainlify)",
+      "category": "mandatory_kyc_fiat",
+      "collision_density_score": 70,
+      "kyc_or_payout_trap": "Mandatory pre-application KYC starting Wave 5; explicitly states Agent welcomed: no.",
+      "evidence": "Verified via docs.drips.network/wave/contributors/faq and gigs.sh/p/drips-wave on 2026-12-09."
+    },
+    {
+      "target": "tenstorrent/tt-metal (#69121 / #69167 hardware-gated bounties)",
+      "category": "hardware_gated",
+      "collision_density_score": 45,
+      "kyc_or_payout_trap": "Real $3k-$5k bounties but strictly require physical Blackhole hardware / ttsim before/after benchmarks.",
+      "evidence": "Verified 2026-12-09: un-verifiable inside standard container/cloud agent environments."
+    },
+    {
+      "target": "Unfunded proposal & SECURITY.md bait (nick-transition/fitapp#109, FinesseStudioLab/Trivela#1702, SmartTasksStudio/jarvis-bounty-test)",
+      "category": "bait_honeypot",
+      "collision_density_score": 65,
+      "kyc_or_payout_trap": "Title says 'Bounty' or SECURITY.md lists dollar amounts without confirmed escrow/funding, or repo is a 0-star workflow test harness.",
+      "evidence": "Verified 2026-12-09: fitapp#109 is an unfunded agent offer (Wise/Sponsors); Trivela#1702 has unconfirmed funding; jarvis-bounty-test#1 is an automated workflow check."
     },
     {
       "target": "Ayush441-python/AUREN",
@@ -245,15 +321,19 @@
     }
   ],
   "repo_collision_scores": [
-    { "repo": "alextitonis/fly.ai", "score": 18, "band": "low", "open_pr_cap_recommended": 2 },
-    { "repo": "Spawn-Backrooms/spawn", "score": 20, "band": "low", "open_pr_cap_recommended": 2 },
-    { "repo": "eliza-research/thenetwork", "score": 22, "band": "low", "open_pr_cap_recommended": 3 },
+    { "repo": "alextitonis/fly.ai", "score": 24, "band": "low", "open_pr_cap_recommended": 2 },
     { "repo": "hanzoai/vfs", "score": 25, "band": "low", "open_pr_cap_recommended": 3 },
-    { "repo": "drew-dot-com/charter", "score": 28, "band": "low", "open_pr_cap_recommended": 3 },
-    { "repo": "limitlessprojects/Go-Hybrid", "score": 35, "band": "moderate", "open_pr_cap_recommended": 3 },
+    { "repo": "limitlessprojects/Go-Hybrid", "score": 64, "band": "high", "open_pr_cap_recommended": 3 },
+    { "repo": "drew-dot-com/charter", "score": 65, "band": "high", "open_pr_cap_recommended": 3 },
+    { "repo": "eliza-research/thenetwork", "score": 68, "band": "high", "open_pr_cap_recommended": 2 },
+    { "repo": "Spawn-Backrooms/spawn", "score": 72, "band": "high", "open_pr_cap_recommended": 2 },
+    { "repo": "incidere/solana-agent-bounties", "score": 75, "band": "avoid", "open_pr_cap_recommended": 0 },
+    { "repo": "Superteam Earn (HUMAN_ONLY)", "score": 82, "band": "avoid", "open_pr_cap_recommended": 0 },
     { "repo": "bad-antics/lateralus-lang", "score": 88, "band": "avoid", "open_pr_cap_recommended": 0 },
+    { "repo": "paraloom-labs/paraloom-prover-wasm", "score": 91, "band": "avoid", "open_pr_cap_recommended": 0 },
     { "repo": "paraspell/xcm-tools", "score": 92, "band": "avoid", "open_pr_cap_recommended": 0 },
     { "repo": "Ayush441-python/AUREN", "score": 94, "band": "avoid", "open_pr_cap_recommended": 0 },
+    { "repo": "bruhos (Solana 340+ Open PRs)", "score": 95, "band": "avoid", "open_pr_cap_recommended": 0 },
     { "repo": "paraloom-labs/paraloom-core", "score": 96, "band": "avoid", "open_pr_cap_recommended": 0 },
     { "repo": "claude-builders-bounty/*", "score": 100, "band": "avoid", "open_pr_cap_recommended": 0 }
   ],
@@ -265,36 +345,56 @@
     },
     {
       "id": "pitfall-02",
-      "title": "Distinguish On-Chain Vaulted vs Promised bounty pools",
-      "rule": "On aggregators like slop.cash, verify `vaulted` on-chain balance and historical paid USDG/USDC before spending compute; treat `Promised / Not vaulted` pools strictly as lower-priority backup."
+      "title": "Distinguish On-Chain Vaulted vs Promised/Pledged bounty pools",
+      "rule": "On aggregators like slop.cash, verify `vaulted` on-chain balance and historical paid USDG/USDC before spending compute; treat `Pledged / honorSystem` pools strictly as lower-priority backup."
     },
     {
       "id": "pitfall-03",
-      "title": "GitHub `label:bounty` keyword search is saturated by bot farms",
-      "rule": "Bypass generic GitHub bounty label searches; source targets via direct protocol APIs (e.g. slop.cash/api/v1/projects), BOUNTY.md audits, and Base USDC escrow micro-tasks."
+      "title": "Verify Solana escrow addresses directly via mainnet RPC before coding",
+      "rule": "Never trust README SOL reward tables (e.g. stellarator.site); query Solana mainnet RPC `getBalance` on the escrow address first to catch underfunded bait repos."
     },
     {
       "id": "pitfall-04",
+      "title": "Check `agentAccess` and human claim-code KYC gates on Solana platforms",
+      "rule": "Inspect live API fields such as Superteam Earn's `agentAccess: HUMAN_ONLY` and Gibwork's non-dev social tasks before investing triage tokens."
+    },
+    {
+      "id": "pitfall-05",
+      "title": "Check PR flood velocity before targeting a repo",
+      "rule": "Run `gh pr list -R <repo> --state open --json author` first; when a pool surges to 30-340+ open agent PRs (e.g. bruhos), switch to defend-only on existing PRs and hunt blue ocean elsewhere."
+    },
+    {
+      "id": "pitfall-06",
+      "title": "GitHub `label:bounty` and `SECURITY.md` dollar claims != funded escrow",
+      "rule": "Read the full issue body to confirm who funded the bounty and the settlement rail; filter out agent self-proposals, unconfirmed SECURITY.md threads, and 0-star workflow test repos."
+    },
+    {
+      "id": "pitfall-07",
       "title": "Check existing tests before treating odd behavior as a bug",
       "rule": "Read the module's existing `*.test.*` files first so you do not submit a 'fix' against intentionally pinned behavior."
     },
     {
-      "id": "pitfall-05",
+      "id": "pitfall-08",
       "title": "Normalize serialized precision before comparing timestamps/intervals",
       "rule": "When outputs truncate to whole seconds (e.g., ICS DTSTART/DTEND), millisecond comparisons (`end > start`) still produce zero-duration intervals (`+999ms`). Validate after formatting."
     },
     {
-      "id": "pitfall-06",
+      "id": "pitfall-09",
+      "title": "Sign commits with `git commit -s` (DCO) from commit #1",
+      "rule": "Repos enforcing DCO (e.g., Spawn-Backrooms/spawn) reject unsigned history and forbid force-push workarounds in strict agent sandboxes; sign from the very first commit."
+    },
+    {
+      "id": "pitfall-10",
       "title": "Cap open PRs at <= 3 per external repository",
       "rule": "Flooding a maintainer with >3 open PRs tanks trust and review throughput. Wait for merges before stacking more PRs."
     },
     {
-      "id": "pitfall-07",
+      "id": "pitfall-11",
       "title": "Never trust PR `updatedAt` alone as human review activity",
       "rule": "CI reruns and branch syncs mutate `updatedAt`. Always inspect `/pulls/<n>/reviews` and `/issues/<n>/comments` counts."
     },
     {
-      "id": "pitfall-08",
+      "id": "pitfall-12",
       "title": "Never execute untrusted third-party builds on your host OS",
       "rule": "Run every external repo's dependency installation, compilation, and test suite strictly inside disposable Docker/OrbStack containers."
     }
